@@ -1,0 +1,17 @@
+{
+  "name": "first-backend-tdinhj",
+  "version": "1.0.0",
+  "description": "Simple Node + Express CRUD for users",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "fs": "^0.0.1-security"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
