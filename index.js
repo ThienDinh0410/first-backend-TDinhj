@@ -11,7 +11,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
-const connectDB = require('./db');
+const connectDB = require('./db');  // <-- File db.js ở thư mục gốc
 
 // Routers
 const userRoutes = require('./routes/userRoutes');
@@ -24,8 +24,8 @@ const app = express();
 
 // -------------------- 4. CONNECT DATABASE --------------------
 connectDB()
-    .then(() => console.log("MongoDB connection successful"))
-    .catch(err => console.error("MongoDB connection error:", err));
+    .then(() => console.log("✅ MongoDB connection successful"))
+    .catch(err => console.error("❌ MongoDB connection error:", err));
 
 // -------------------- 5. MIDDLEWARE --------------------
 app.use(express.json());
