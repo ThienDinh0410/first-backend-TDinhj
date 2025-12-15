@@ -1,52 +1,20 @@
-/*
-====================================
-* FILE: index.js  (MAIN SERVER FILE)
-* Mô tả: Khởi tạo Express Server,
-*       kết nối MongoDB,
-*       định tuyến API.
-====================================
-*/
-
-// -------------------- 1. IMPORT MODULES --------------------
 const express = require('express');
-const dotenv = require('dotenv');
-const mongoose = require('mongoose');
-const connectDB = require('./db');  // <-- File db.js ở thư mục gốc
-
-// Routers
-const userRoutes = require('./routes/userRoutes');
-
-// -------------------- 2. LOAD CONFIG --------------------
-dotenv.config();
-
-// -------------------- 3. INIT APP --------------------
 const app = express();
+const PORT = 3000;
 
-// -------------------- 4. CONNECT DATABASE --------------------
-connectDB()
-    .then(() => console.log("✅ MongoDB connection successful"))
-    .catch(err => console.error("❌ MongoDB connection error:", err));
-
-// -------------------- 5. MIDDLEWARE --------------------
-app.use(express.json());
-
-// -------------------- 6. API ROUTES --------------------
-app.use('/api/v1/users', userRoutes);
-
-// Root route (test server + DB)
 app.get('/', (req, res) => {
-    res.status(200).json({
-        message: "Welcome to User Data Backend API (Week 3)",
-        server: "Running",
-        database: mongoose.connection.readyState === 1
-            ? "MongoDB Connected"
-            : "MongoDB Disconnected"
-    });
+  res.json({ message: 'Chào mừng đến với API Dữ liệu Người dùng!' });
 });
 
-// -------------------- 7. START SERVER --------------------
-const PORT = process.env.PORT || 3000;
+app.get('/api/v1/status', (req, res) => {
+  res.status(200).json({
+    service: 'User Data API',
+    version: '1.0',
+    health: 'Good',
+    timestamp: new Date().toISOString()
+  });
+});
 
 app.listen(PORT, () => {
-    console.log(`🚀 Server is running at http://localhost:${PORT}`);
+  console.log(`🚀 Server đang chạy tại http://localhost:${PORT}`);
 });
