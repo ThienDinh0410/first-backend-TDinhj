@@ -1,2 +1,5 @@
-node_modules
+# Dependency directory
+node_modules/
+
+# Sensitive files
 .env
