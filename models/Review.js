@@ -14,10 +14,9 @@ const reviewSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Lưu username để tối ưu (không cần populate)
     username: {
       type: String,
-      required: true,
+      required: true, // Dùng để tối ưu hiển thị
     },
 
     rating: {
@@ -29,13 +28,16 @@ const reviewSchema = new mongoose.Schema(
 
     comment: {
       type: String,
-      required: true,
+      trim: true,
     },
   },
   { timestamps: true }
 );
 
-// Index để đảm bảo 1 user chỉ đánh giá 1 lần cho 1 product
-reviewSchema.index({ user: 1, product: 1 }, { unique: true });
+// Đảm bảo 1 user chỉ đánh giá 1 sản phẩm 1 lần
+reviewSchema.index(
+  { user: 1, product: 1 },
+  { unique: true }
+);
 
 module.exports = mongoose.model('Review', reviewSchema);

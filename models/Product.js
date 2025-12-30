@@ -1,4 +1,3 @@
-// models/Product.js
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema(
@@ -16,12 +15,6 @@ const productSchema = new mongoose.Schema(
       trim: true,
     },
 
-    description: {
-      type: String,
-      default: '',
-      trim: true,
-    },
-
     price: {
       type: Number,
       required: [true, 'Price is required'],
@@ -35,27 +28,15 @@ const productSchema = new mongoose.Schema(
       default: 0,
     },
 
-    // Tham chiếu N-N: Sách có thể thuộc nhiều thể loại
+    // Quan hệ N-N: Sản phẩm thuộc nhiều Category
     categories: [
       {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Category',
-        // required: [true, 'Product must belong to at least one category']
-        // Bỏ comment nếu muốn bắt buộc
       },
     ],
-
-    // Thêm trường ảnh (optional)
-    imageUrl: {
-      type: String,
-      trim: true,
-    },
-
-    // Có thể thêm ISBN, NXB... nếu cần
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
 module.exports = mongoose.model('Product', productSchema);

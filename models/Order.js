@@ -18,10 +18,10 @@ const orderItemSchema = new mongoose.Schema(
       min: 0,
     },
   },
-  { _id: false } // Tắt _id riêng cho từng item để tối ưu
+  { _id: false } // Tắt ID riêng cho tài liệu nhúng để tối ưu
 );
 
-// Schema cho Order
+// Schema đơn hàng
 const orderSchema = new mongoose.Schema(
   {
     // Tham chiếu User đã tạo đơn hàng
