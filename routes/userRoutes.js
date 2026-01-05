@@ -1,93 +1,106 @@
-const express = require('express');
+// routes/userRoutes.js
+
+const express = require("express");
 const router = express.Router();
+const User = require("../models/userModel");
 
-/**
- * 1. ENDPOINT: Lấy danh sách người dùng (READ ALL)
- * Phương thức: GET
- * Đường dẫn cuối cùng: /api/v1/users/
- */
-router.get('/', (req, res) => {
-  // GIẢ LẬP: Trả về mảng dữ liệu người dùng ảo
-  const userList = [
-    { id: 1, username: "Alice" },
-    { id: 2, username: "Bob" }
-  ];
+// --------------------------------------
+// ❌ ĐÃ XÓA ENDPOINT TẠO USER (POST /)
+// Vì chức năng này đã chuyển sang authRoutes.js
+// --------------------------------------
 
-  // Luôn trả về 200 OK khi đọc thành công
-  res.status(200).json({
-    message: "Lấy danh sách người dùng thành công (200 OK)",
-    data: userList
-  });
-});
-
-/**
- * 2. ENDPOINT: Tạo người dùng mới (CREATE)
- * Phương thức: POST
- * Đường dẫn cuối cùng: /api/v1/users/
- */
-router.post('/', (req, res) => {
-  // Dữ liệu người dùng được gửi từ client nằm trong req.body
-  const userData = req.body;
-
-  // Luôn trả về 201 Created khi tạo mới thành công
-  res.status(201).json({
-    message: "Người dùng đã được tạo thành công (201 Created)",
-    receivedData: userData
-  });
-});
-
-/**
- * 3. ENDPOINT: Lấy chi tiết người dùng (READ ONE)
- * Phương thức: GET
- * Đường dẫn cuối cùng: /api/v1/users/:id
- */
-router.get('/:id', (req, res) => {
-  const userId = req.params.id;
-
-  // LOGIC ẢO: chỉ ID = 1 là tồn tại
-  if (userId === "1") {
+// --------------------------------------
+// 1. ENDPOINT: LẤY DANH SÁCH NGƯỜI DÙNG (READ ALL)
+// GET /api/v1/users
+// --------------------------------------
+router.get("/", async (req, res) => {
+  try {
+    const users = await User.find();
     res.status(200).json({
-      message: `Lấy chi tiết người dùng ID ${userId} thành công (200 OK)`,
-      data: {
-        id: userId,
-        username: "Alice",
-        email: "alice@dev.com",
-        status: "active"
-      }
+      message: "Lấy danh sách user thành công!",
+      data: users,
     });
-  } else {
-    res.status(404).json({
-      message: `Không tìm thấy người dùng có ID ${userId} (404 Not Found)`
+  } catch (err) {
+    res.status(500).json({
+      message: "Lấy danh sách user thất bại!",
+      error: err.message,
     });
   }
 });
 
-/**
- * 4. ENDPOINT: Cập nhật người dùng (UPDATE)
- * Phương thức: PUT
- * Đường dẫn cuối cùng: /api/v1/users/:id
- */
-router.put('/:id', (req, res) => {
-  const userId = req.params.id;
-  const updateData = req.body;
+// --------------------------------------
+// 2. ENDPOINT: LẤY USER THEO ID (READ ONE)
+// GET /api/v1/users/:id
+// --------------------------------------
+router.get("/:id", async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
 
-  // LOGIC ẢO: luôn cập nhật thành công
-  res.status(200).json({
-    message: `Cập nhật người dùng ID ${userId} thành công (200 OK)`,
-    updatedData: updateData
-  });
+    if (!user) {
+      return res.status(404).json({ message: "Không tìm thấy user!" });
+    }
+
+    res.status(200).json({
+      message: "Lấy user thành công!",
+      data: user,
+    });
+  } catch (err) {
+    res.status(400).json({
+      message: "Lấy user thất bại!",
+      error: err.message,
+    });
+  }
 });
 
-/**
- * 5. ENDPOINT: Xóa người dùng (DELETE)
- * Phương thức: DELETE
- * Đường dẫn cuối cùng: /api/v1/users/:id
- */
-router.delete('/:id', (req, res) => {
-  const userId = req.params.id;
+// --------------------------------------
+// 3. ENDPOINT: CẬP NHẬT USER (UPDATE)
+// PUT /api/v1/users/:id
+// --------------------------------------
+router.put("/:id", async (req, res) => {
+  try {
+    const updatedUser = await User.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
 
-  // LOGIC ẢO: luôn xóa thành công
-  res.status(204).send();
+    if (!updatedUser) {
+      return res.status(404).json({ message: "Không tìm thấy user!" });
+    }
+
+    res.status(200).json({
+      message: "Cập nhật user thành công!",
+      data: updatedUser,
+    });
+  } catch (err) {
+    res.status(400).json({
+      message: "Cập nhật user thất bại!",
+      error: err.message,
+    });
+  }
+});
+
+// --------------------------------------
+// 4. ENDPOINT: XÓA USER (DELETE)
+// DELETE /api/v1/users/:id
+// --------------------------------------
+router.delete("/:id", async (req, res) => {
+  try {
+    const deletedUser = await User.findByIdAndDelete(req.params.id);
+
+    if (!deletedUser) {
+      return res.status(404).json({ message: "Không tìm thấy user!" });
+    }
+
+    res.status(200).json({
+      message: "Xóa user thành công!",
+    });
+  } catch (err) {
+    res.status(400).json({
+      message: "Xóa user thất bại!",
+      error: err.message,
+    });
+  }
 });
 
 module.exports = router;
